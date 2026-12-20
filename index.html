@@ -348,6 +348,200 @@ footer p{font-size:14.5px;color:var(--text);max-width:76ch}
 .vchips span.h{background:var(--tang);color:#fff}
 .vchips span.g{background:var(--gold-soft)}
 @media (max-width:820px){.vfeat,.vfeat.rev{grid-template-columns:1fr}.vfeat.rev .vframe{order:0}}
+:root{--jr-cover:#4C6EF5;--jr-cover-2:#3550C8;--jr-ink:#E0701A;--jr-desk:#FDEBD3}
+.j-h h3 em{font-style:normal;color:var(--jr-ink)}
+/* ═══ КЛАСНИЙ ЖУРНАЛ: дослідження, яке можна погортати ═══ */
+.jr-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px clamp(24px,5vw,64px);align-items:center}
+.jr-say{display:grid;gap:14px;max-width:60ch}
+.jr-say p{font-size:clamp(17.5px,1.8vw,19.5px);line-height:1.6;color:var(--text)}
+.jr-say p b{color:var(--ink);font-weight:800}
+.jr-open{--w:250px;font:inherit;color:inherit;background:none;border:0;padding:10px 12px 4px;cursor:pointer;display:grid;gap:18px;justify-items:center;text-align:center}
+.jr-mini{position:relative;width:var(--w);aspect-ratio:16/15;transform:rotate(-3deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.jr-mini>*{position:absolute;inset:0;border-radius:5px 12px 12px 5px}
+.jr-mini .m-back{background:var(--jr-cover-2);transform:translate(7px,6px);box-shadow:0 22px 34px -18px rgba(40,30,30,.6)}
+.jr-mini .m-paper{background:repeating-linear-gradient(90deg,#fffdf5 0 2px,#e6dcc6 2px 3px);transform:translate(4px,3px)}
+.jr-mini .m-front{background:linear-gradient(90deg,rgba(0,0,0,.28) 0 14px,rgba(255,255,255,.14) 14px 16px,transparent 16px),var(--jr-cover);transform-origin:left center;transition:transform .45s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center;padding:0 16px 0 32px}
+.jr-mini .m-lab{display:grid;gap:3px;width:100%;background:#FFFDF4;border-radius:5px;padding:14px 8px 12px;color:#2b2b33}
+.jr-mini .m-lab b{font-weight:900;font-size:19px;line-height:1.1}
+.jr-mini .m-lab i{font-family:var(--hand);font-style:normal;font-weight:700;font-size:21px;line-height:1.1;color:var(--jr-ink)}
+.jr-open:hover .jr-mini{transform:rotate(0)}
+.jr-open:hover .m-front{transform:perspective(900px) rotateY(-24deg)}
+.jr-cta{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;background:var(--jr-cover);color:#fff;font-weight:800;font-size:16.5px;line-height:1.2;box-shadow:var(--shadow-sm)}
+.jr-open:hover .jr-cta{background:var(--jr-cover-2)}
+@media(max-width:760px){.jr-intro{grid-template-columns:1fr}.jr-open{justify-self:center;--w:220px}}
+
+html.jr-lock{overflow:hidden}
+dialog.jr{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--text);overflow:hidden}
+dialog.jr::backdrop{background:var(--jr-desk)}
+.jr-in{width:100%;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);background:radial-gradient(90% 80% at 50% 45%,rgba(255,255,255,.55),transparent 75%),var(--jr-desk)}
+.jr-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left))}
+.jr-bar>div{display:flex;gap:8px;align-items:center}
+.jr-bar>div:last-child{justify-content:flex-end}
+.jr-bar button{font:800 14px/1 var(--round);color:var(--ink);background:#fff;border:0;border-radius:999px;height:40px;min-width:40px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--shadow-sm)}
+.jr-bar button:hover:not(:disabled){background:var(--jr-cover);color:#fff}
+.jr-bar button:disabled{opacity:.4;cursor:default}
+.jr-bar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.jr-bar button[hidden]{display:none}
+.jr-num{min-width:122px;text-align:center;font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.jr-stage{position:relative;min-height:0;overflow:hidden;touch-action:pan-y pinch-zoom}
+.jr-book{position:absolute;left:50%;top:50%;width:calc(var(--pw)*2);height:var(--ph);transform:translate(-50%,-50%) scale(var(--s,1)) translateX(var(--shift,0px));transition:transform .7s cubic-bezier(.45,.05,.25,1)}
+.jr-board{position:absolute;top:-9px;bottom:-9px;width:calc(50% + 10px);background:var(--jr-cover-2);box-shadow:0 30px 50px -26px rgba(40,30,30,.65);transition:opacity .25s}
+.jr-board.l{left:-10px;border-radius:14px 0 0 14px}.jr-board.r{right:-10px;border-radius:0 14px 14px 0}
+.jr-book.at-start .jr-board.l,.jr-book.at-end .jr-board.r{opacity:0}
+.jr-tabs{position:absolute;left:calc(100% + 6px);top:26px;bottom:26px;display:flex;flex-direction:column;gap:6px;transition:opacity .25s}
+.jr-book.at-end .jr-tabs{opacity:0;pointer-events:none}
+.jr-tabs button{flex:1;min-height:0;width:36px;border:0;border-radius:0 12px 12px 0;background:var(--c);color:#26262c;font:800 13.5px/1 var(--round);writing-mode:vertical-rl;cursor:pointer;padding:4px 0;transition:width .2s}
+.jr-tabs button:hover,.jr-tabs button.on{width:46px}
+.pg{position:absolute;top:0;width:var(--pw);height:var(--ph);background:#FFFEF9;backface-visibility:hidden;-webkit-backface-visibility:hidden;visibility:hidden;transition:transform .8s cubic-bezier(.45,.05,.25,1),opacity .4s;overflow:hidden;cursor:pointer}
+.pg.vis{visibility:visible}
+.pg.r{left:50%;transform-origin:left center;border-radius:0 8px 8px 0}
+.pg.l{left:0;transform-origin:right center;border-radius:8px 0 0 8px}
+.pg::after{content:"";position:absolute;inset:0;pointer-events:none}
+.pg.r::after{background:linear-gradient(90deg,rgba(70,50,30,.2),rgba(70,50,30,.04) 5%,transparent 12%)}
+.pg.l::after{background:linear-gradient(270deg,rgba(70,50,30,.2),rgba(70,50,30,.04) 5%,transparent 12%)}
+.j-p{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:26px 34px 14px;color:#39393f;font-size:17px;line-height:1.45}
+.pg.r .j-p{padding-left:44px}.pg.l .j-p{padding-right:44px}
+.j-h{display:grid;gap:3px;padding-bottom:10px;border-bottom:2px solid #D98A86}
+.j-h h3{font-size:27px;line-height:1.12;color:#26262c}
+.j-h p{font-size:15.5px;line-height:1.35;color:#62626b}
+.j-b{container-type:inline-size;display:grid;align-content:start;gap:20px;min-height:0;padding-top:10px}
+.j-b.top{padding-top:0;gap:12px}
+.j-f{font-size:13.5px;font-weight:800;color:#73737c}
+.pg.r .j-f{text-align:right}
+.j-b p{color:inherit}.j-sm{font-size:15px;line-height:1.45;color:#5b5b64!important}
+/* обкладинка */
+.j-cov{height:100%;display:grid;place-items:center;padding:40px 46px 40px 74px;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.3) 0 30px,rgba(255,255,255,.16) 30px 33px,transparent 33px),var(--jr-cover)}
+.pg.l .j-cov{padding:40px 74px 40px 46px;background:linear-gradient(270deg,rgba(0,0,0,.3) 0 30px,rgba(255,255,255,.16) 30px 33px,transparent 33px),var(--jr-cover)}
+.j-lab{width:100%;max-width:450px;background:#FFFDF4;color:#2b2b33;border-radius:10px;padding:34px 34px 30px;display:grid;gap:20px;box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+.j-lab h3{font-size:43px;line-height:1.02;text-align:center;color:#26262c}
+.j-lab dl{margin:0;display:grid;gap:8px}
+.j-lab dl div{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:baseline;gap:10px;border-bottom:1.5px solid #C9C2B2}
+.j-lab dt{font-size:15px;font-weight:700;color:#62626b}
+.j-lab dd{margin:0;font-family:var(--hand);font-weight:700;font-size:27px;line-height:1.15;color:var(--jr-ink)}
+.j-tap{justify-self:center;font-size:15px;font-weight:800;color:#62626b}
+.j-end{text-align:center;display:grid;gap:16px;justify-items:center}
+.j-end p{font-family:var(--hand);font-weight:700;font-size:36px;line-height:1.1;color:#fff}
+.j-end button{font:800 16px/1 var(--round);border:0;border-radius:999px;background:#fff;color:#26262c;padding:14px 22px;cursor:pointer}
+/* зміст */
+.j-toc{list-style:none;margin:0;padding:0}
+.j-toc button{width:100%;display:flex;align-items:baseline;gap:10px;background:none;border:0;border-bottom:1px solid #C5D6E6;padding:11px 4px;font:700 18px/1.3 var(--round);color:#26262c;text-align:left;cursor:pointer}
+.j-toc button:hover{background:#EFF5FA}
+.j-toc b{margin-left:auto;font-family:var(--hand);font-size:24px;line-height:1;color:var(--jr-ink)}
+/* таблиці журналу */
+.j-t{width:100%;min-width:0;background:none;border-collapse:collapse;font-size:16px;line-height:1.2;font-variant-numeric:tabular-nums}
+.j-t th,.j-t td{white-space:normal;text-transform:none;letter-spacing:0;position:static;background:none}
+.j-t th{font-size:13.5px;font-weight:800;color:#5b5b64;text-align:left;vertical-align:bottom;padding:0 8px 6px;border-bottom:2px solid #8FB0CC}
+.j-t td{padding:4px 8px;border-bottom:1px solid #C5D6E6}
+.j-t th+th,.j-t td+td{border-left:1px solid #C5D6E6}
+.j-t .n{text-align:center}
+.j-t .w{font-family:var(--hand);font-weight:700;font-size:22px;line-height:1;color:#2C4C9A}
+.j-t .up{color:#1B7A52;font-weight:900}.j-t .dn{color:#BE3A1C;font-weight:900}
+.j-t tr.yr td{font-weight:900;font-size:15px;color:var(--jr-ink);background:#F4F1E6;padding:4px 8px}
+.j-two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.j-t.tight{font-size:15px}.j-t.tight td{padding:1.5px 8px}.j-t.tight tr.yr td{padding:2px 8px}
+/* великі числа й смуги */
+.j-big{font-weight:900;font-size:68px;line-height:1;color:var(--jr-ink)!important;letter-spacing:-.02em}
+.j-big small{font-size:20px;letter-spacing:0;color:#26262c;display:block;margin-top:8px;line-height:1.3;font-weight:800}
+.j-ba{display:grid;gap:8px}
+.j-ba>b{font-size:17px;color:#26262c}
+.j-ln{display:grid;grid-template-columns:86px minmax(0,1fr) 62px;gap:12px;align-items:center;font-size:15px}
+.j-ln>i{height:20px;border-radius:0 6px 6px 0;background:#EEE9DA;position:relative;overflow:hidden;display:block}
+.j-ln>i>u{position:absolute;inset:0 auto 0 0;background:var(--c,#8FB0CC)}
+.j-ln em{white-space:nowrap;font-style:normal;font-weight:900;font-size:18px;color:#26262c}
+.j-note+.j-hand,p+.j-hand{margin-top:8px}
+.j-way{list-style:none;margin:0;padding:0;counter-reset:w;display:grid}
+.j-way li{counter-increment:w;position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 14px;padding-bottom:20px}
+.j-way li::before{content:counter(w);grid-row:1/span 3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;background:var(--jr-ink);color:#fff;z-index:1}
+.j-way li:not(:last-child)::after{content:"";position:absolute;left:20px;top:42px;bottom:0;border-left:2px dashed #B9B29F}
+.j-way li:last-child{padding-bottom:0}
+.j-way b{font-size:19px;font-weight:900;line-height:1.25;color:#26262c}.j-way span{font-size:15.5px;color:#5b5b64}
+.j-way .d{font-weight:800;color:var(--jr-ink)}
+.j-dots{display:grid;grid-template-columns:repeat(9,40px);gap:8px}
+.j-dots i{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:17px;color:#fff}
+.j-dots .a{background:#1B7A52}.j-dots .b{background:#C4472A}.j-dots .c{border:2px dashed #A79F8B}
+.j-li{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.j-li li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px}
+.j-li li::before{content:"";width:16px;height:16px;border-radius:50%;margin-top:5px;background:var(--c);border:var(--b,0)}
+.j-err{border-bottom:1px solid #C5D6E6;padding-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px}
+.j-err:last-of-type{border:0;padding-bottom:0}
+.j-err b{font-size:18px;font-weight:900;line-height:1.25;color:#26262c}
+.j-err em{font-family:var(--hand);font-style:normal;font-weight:700;font-size:29px;line-height:1;color:#2C4C9A;white-space:nowrap}
+.j-err p{grid-column:1/-1;font-size:16px;line-height:1.4}.j-err p span{font-weight:800;color:#26262c}
+.j-tk{display:grid;gap:0}
+.j-tk>div{display:grid;grid-template-columns:minmax(0,1fr) 190px 72px;gap:14px;align-items:center;border-bottom:1px solid #C5D6E6;padding:10px 2px;font-size:16px;font-weight:600;line-height:1.25}
+.j-tk em{font-style:normal;font-weight:900;text-align:right;white-space:nowrap}
+.j-tr{position:relative;height:18px;margin:0 8px;background:linear-gradient(#DAD3C0,#DAD3C0) 0 8px/100% 2px no-repeat}
+.j-tr u{position:absolute;top:6px;height:6px;background:#1B7A52;opacity:.4}
+.j-tr i{position:absolute;top:1px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#1B7A52}
+.j-tr i.s{background:#fff;border:2.5px solid #7E9C8B}
+.dn .j-tr u,.dn .j-tr i:not(.s){background:#C4472A}
+.j-note{font-size:18px;line-height:1.55}.j-note b{color:#26262c}
+.j-hand{font-family:var(--hand);font-weight:700;font-size:32px;line-height:1.12;color:var(--jr-ink)!important}
+/* рівні */
+.j-wfs{display:grid;gap:14px;justify-items:center}
+.j-wf{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:min(100%,370px)}
+.j-wf i,.j-key i,.j-kid i{background:var(--l);border-radius:5px;aspect-ratio:1;display:block}
+.j-key{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.j-key li{display:flex;gap:12px;align-items:center;font-size:18px;font-weight:700;color:#26262c}.j-key i{width:28px}
+.j-mini{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:center;font-size:15.5px;font-weight:700;color:#26262c}
+.j-mini span{display:inline-flex;gap:7px;align-items:center}.j-mini i{width:14px;height:14px;border-radius:4px;background:var(--l)}
+.j-fx{display:grid;grid-template-columns:168px minmax(0,1fr);gap:18px;align-items:center;padding-bottom:18px;border-bottom:1px solid #C5D6E6}
+.j-fx:last-child{border:0;padding:0}
+.j-fx>b{font-size:46px;font-weight:900;line-height:1;white-space:nowrap;color:var(--c)}
+.j-fx span{font-size:19px;font-weight:800;line-height:1.3;color:#26262c}.j-fx small{display:block;font-size:16px;font-weight:600;color:#5b5b64}
+.j-kid{display:grid;grid-template-columns:82px minmax(0,1fr);gap:14px;align-items:center}
+.j-kid>b{font-size:17px;line-height:1.2;color:#26262c}.j-kid small{display:block;font-size:13.5px;font-weight:700;color:#62626b}
+.j-kid>div{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px}.j-kid i{border-radius:50%}
+@container (max-width:430px){
+ .j-two{grid-template-columns:1fr;gap:0}.j-big{font-size:54px}.j-dots{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .j-tk>div{grid-template-columns:minmax(0,1fr) auto}.j-tr{grid-column:1/-1;grid-row:2}
+ .j-fx{grid-template-columns:1fr;gap:6px}.j-kid{grid-template-columns:1fr;gap:6px}.j-kid>div{grid-template-columns:repeat(9,minmax(0,1fr));max-width:270px}
+ .j-kid small{display:inline;margin-left:6px}.j-t,.j-t.tight{font-size:13.5px}.j-t th{font-size:11.5px}.j-t td.j-sm{font-size:12px}.j-t .w{font-size:20px}.j-t td,.j-t th,.j-t.tight td{padding-left:3px;padding-right:3px}
+ .j-ln{grid-template-columns:78px minmax(0,1fr) 66px;gap:8px}
+}
+/* одна сторінка: телефон або вузьке вікно */
+.jr-book.solo{width:var(--pw)}
+.solo .jr-tabs{display:none}
+.solo .pg{left:0;transform-origin:left center;border-radius:8px;overflow:auto;overscroll-behavior:contain;cursor:auto}
+.solo .pg::after{display:none}
+.solo .jr-board.l{display:none}.solo .jr-board.r{left:-3px;right:-5px;top:-3px;bottom:-5px;width:auto;border-radius:10px;opacity:1!important}
+.solo .pg .j-p{grid-template-rows:auto 1fr auto;height:auto;min-height:100%;padding:20px 18px 12px}
+.solo .pg .j-cov{padding:24px 20px 24px 46px}
+.solo .pg.l .j-cov{padding:24px 46px 24px 20px}.solo .j-end p{font-size:29px}
+.solo .j-lab{padding:26px 18px 22px}.solo .j-lab h3{font-size:34px}.solo .j-lab dl div{grid-template-columns:74px minmax(0,1fr)}.solo .j-lab dd{font-size:24px}
+@media(max-width:760px){.jr-bar{gap:4px;padding-left:8px;padding-right:8px}.jr-bar>div{gap:4px}.jr-bar button{padding:0;width:42px;height:42px}.jr-bar button span{display:none}.jr-num{min-width:76px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.pg,.jr-book{transition:none!important}}
+@media print{
+ html.jr-lock{overflow:visible}.jr-open,.jr-bar,.jr-tabs,.jr-board{display:none!important}
+ dialog.jr{display:block!important;position:static;height:auto;overflow:visible}
+ .jr-in,.jr-stage,.jr-book{display:block;position:static!important;width:auto!important;height:auto!important;transform:none!important;overflow:visible;background:none}
+ .pg{position:static!important;visibility:visible!important;opacity:1!important;transform:none!important;width:100%!important;height:auto!important;break-inside:avoid}
+ .pg .j-p{height:auto;padding:14px 0!important}.pg.cov{display:none}
+}
+/* доповнення для журналу олімпіад */
+.j-h{border-bottom-color:#F2A86B}
+.j-t th{border-bottom-color:#9DB0F5}.j-t td,.j-t th+th,.j-t td+td{border-color:#D5DDFA}
+.j-t tr.yr td{background:#FFF0DE}
+.j-t .w{color:#3550C8}
+.j-terms{display:grid;gap:14px}
+.j-terms div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;align-items:start}
+.j-terms i{grid-row:1/span 2;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:20px;color:#fff;background:var(--c)}
+.j-terms b{font-size:19px;line-height:1.2;color:#26262c}.j-terms span{font-size:15.5px;line-height:1.4;color:#5b5b64}
+.j-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.j-kp div{background:#F4F6FF;border-radius:14px;padding:10px 12px;display:grid;gap:2px}
+.j-kp b{font-size:30px;font-weight:900;line-height:1;color:#3550C8}.j-kp span{font-size:13.5px;font-weight:700;line-height:1.25;color:#5b5b64}
+.j-kp div.o{background:#FFF0DE}.j-kp div.o b{color:#E0701A}
+.j-medal{display:flex;gap:6px;flex-wrap:wrap}
+.j-medal i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px;color:#3b2a00;background:#FFC23D;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.j-medal i.m2{background:#D9DEE8}.j-medal i.m3{background:#E8B58A}
+.j-t td{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+@container (max-width:430px){.j-kp b{font-size:24px}.j-kp span{font-size:12px}.j-kp{gap:6px}}
+.olj{margin-top:22px;background:#fff;border-radius:var(--r-lg);padding:20px 24px;box-shadow:var(--shadow-sm)}
+.olj .jr-say p{font-size:16.5px}
+.olj .terms{display:flex;flex-wrap:wrap;gap:8px}
+.olj .terms span{font-size:14px;font-weight:800;padding:6px 12px;border-radius:999px;background:var(--corn-soft);color:var(--ink)}
+.olj .terms span:nth-child(2){background:var(--gold-soft)}.olj .terms span:nth-child(3){background:var(--tang-soft)}
+
 </style>
 </head>
 <body>
@@ -530,54 +724,18 @@ footer p{font-size:14.5px;color:var(--text);max-width:76ch}
     </div>
   </div>
 
-  <details class="otable">
-    <summary>Як я рахую показники<span class="mbtn"><span class="o">Відкрити</span><span class="c">Сховати</span><i aria-hidden="true">+</i></span></summary>
-    <div class="tablewrap">
-      <table>
-        <tbody>
-          <tr><td><b>Участь</b></td><td>скільки разів учні писали олімпіаду. Осінь 2026: 41 участь — це 33 учні, 8 із них писали і фізику, і математику.</td></tr>
-          <tr><td><b>Диплом</b></td><td>нагорода організатора за участь; ступінь (I, II, III) визначає організатор за правилами своєї олімпіади. Без диплома учасник отримує сертифікат. Осінь 2026: 38 дипломів, сертифікатів — 3; диплом має 31 з 33 учнів.</td></tr>
-          <tr><td><b>80% і вище</b></td><td>скільки участей досягли цього порога; саме цей показник порівнюю за роками: 21% → 50% → 71%.</td></tr>
-          <tr><td><b>Чому дипломів більше</b></td><td>поріг диплома не дорівнює 80%: 9 дипломів отримано з результатами 52–78%, а 60% з фізики — лише сертифікат. Тому 38 дипломів, але 29 участей з результатом 80% і вище.</td></tr>
-        </tbody>
-      </table>
+  <div class="olj jr-intro">
+    <div class="jr-say">
+      <p><b>Усі олімпіади, починаючи з 2023 року, зібрані в журналі.</b> Кожен навчальний рік — окрема сторінка: які олімпіади, скільки участей і найкращі результати.</p>
+      <div class="terms"><span>Участь — один учень на одній олімпіаді</span><span>Диплом I, II чи III ступеня</span><span>80% і вище — головний показник</span></div>
+      <p>Як я рахую показники, коротко пояснено на першій сторінці журналу.</p>
     </div>
-  </details>
-
-  <details class="otable">
-    <summary>Усі олімпіади за роками<span class="mbtn"><span class="o">Відкрити</span><span class="c">Сховати</span><i aria-hidden="true">+</i></span></summary>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Олімпіада</th><th>Предмет</th><th class="n">Участей</th><th class="n">80% і вище</th><th>Найкраще</th></tr></thead>
-        <tbody>
-          <tr class="yr"><td colspan="5">2023–24</td></tr>
-          <tr><td>I етап Всеукраїнської олімпіади</td><td>математика</td><td class="n">10</td><td class="n">8</td><td>4 × I місце, 1 × II місце</td></tr>
-          <tr><td>II етап Всеукраїнської олімпіади</td><td>математика</td><td class="n">—</td><td class="n">—</td><td>I місце (Х. М., 8 кл.)</td></tr>
-          <tr class="yr"><td colspan="5">2024–25</td></tr>
-          <tr><td>II етап Всеукраїнської олімпіади</td><td>фізика</td><td class="n">—</td><td class="n">—</td><td>2 × II місце (Д. С., С. Г.)</td></tr>
-          <tr><td>«На Урок», інтернет-олімпіада</td><td>математика</td><td class="n">8</td><td class="n">1*</td><td>диплом</td></tr>
-          <tr><td>«На Урок», інтернет-олімпіада</td><td>фізика</td><td class="n">9</td><td class="n">2*</td><td>2 дипломи</td></tr>
-          <tr><td>«На Урок», інтернет-олімпіада</td><td>астрономія</td><td class="n">1</td><td class="n">0</td><td>66/100</td></tr>
-          <tr><td>JustClass</td><td>математика</td><td class="n">1</td><td class="n">1</td><td>83/100</td></tr>
-          <tr><td>Обласний науковий конкурс «ЕВРИКА+»</td><td>математика</td><td class="n">—</td><td class="n">—</td><td>участь (до олімпіад не зараховано)</td></tr>
-          <tr class="yr"><td colspan="5">2025–26</td></tr>
-          <tr><td>JustClass — Осінь 2025</td><td>фізика</td><td class="n">19</td><td class="n">11</td><td>95/100</td></tr>
-          <tr><td>JustClass — Осінь 2025</td><td>алгебра</td><td class="n">13</td><td class="n">6</td><td>93/100</td></tr>
-          <tr><td>«На Урок», Зима 2026</td><td>фізика</td><td class="n">22</td><td class="n">7</td><td>95/100</td></tr>
-          <tr><td>«На Урок», Зима 2026</td><td>астрономія</td><td class="n">3</td><td class="n">2</td><td>90,7/100</td></tr>
-          <tr><td>JustClass — Весна 2026</td><td>математика</td><td class="n">5</td><td class="n">5</td><td>4 × 100/100</td></tr>
-          <tr class="yr"><td colspan="5">Осінь 2026</td></tr>
-          <tr><td>JustClass, осіння шкільна</td><td>фізика</td><td class="n">28</td><td class="n">19</td><td>дипломи: I — 16, II — 3, III — 6; сертифікат — 3; 8 × 100%</td></tr>
-          <tr><td>JustClass, осіння шкільна</td><td>математика</td><td class="n">13</td><td class="n">10</td><td>дипломи: I — 7, II — 4, III — 2; 6 × 100%</td></tr>
-        </tbody>
-      </table>
-      <p class="onote" style="padding:10px 12px 0">* Дипломи «На Урок», бал яких у відомостях не вказано. 2023–24: бали з 12 можливих. Крім олімпіад, у 2023–24 учні брали участь у 5 виховних онлайн-конкурсах (15 участей).</p>
-    </div>
-  </details>
+    <button type="button" class="jr-open" data-jr="0"><span class="jr-mini" aria-hidden="true"><span class="m-back"></span><span class="m-paper"></span><span class="m-front"><span class="m-lab"><b>Журнал олімпіад</b><i>мої учні, 2023–27</i></span></span></span><span class="jr-cta">Погортати журнал</span></button>
+  </div>
 
   <div class="final">
     <span class="kick">Мій висновок</span>
-    <p>Олімпіада для моїх учнів — не змагання «найкращих», а <em>дзеркало, в якому дитина бачить, що вона вже може.</em> Саме це я привезла з конгресу.</p>
+    <p>Олімпіада для моїх учнів — не змагання «найкращих», а <em>дзеркало, в якому дитина бачить, що вона вже може.</em></p>
   </div>
 
   <div class="btns">
@@ -604,5 +762,102 @@ footer p{font-size:14.5px;color:var(--text);max-width:76ch}
 })();
 </script>
 <script src="https://a64151368-dot.github.io/Website-27/kit.js" defer></script>
+<dialog class="jr" id="jr" aria-label="Журнал олімпіад"><div class="jr-in">
+<div class="jr-bar"><div><button type="button" class="jr-toc" aria-label="Зміст журналу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Зміст</span></button></div>
+<div><button type="button" class="jr-prev" aria-label="Попередня сторінка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Назад</span></button><span class="jr-num" aria-live="polite"></span><button type="button" class="jr-next" aria-label="Наступна сторінка"><span>Далі</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<div><button type="button" class="jr-fs" aria-label="На весь екран" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>На весь екран</span></button><button type="button" class="jr-x" aria-label="Закрити журнал"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Закрити</span></button></div></div>
+<div class="jr-stage"><div class="jr-book"><div class="jr-board l"></div><div class="jr-board r"></div><div class="jr-tabs"><button type="button" data-go="3" style="--c:#FFE08A">2023–24</button><button type="button" data-go="4" style="--c:#BFE6D3">2024–25</button><button type="button" data-go="5" style="--c:#FFD0B0">2025–26</button><button type="button" data-go="6" style="--c:#F9C6D4">Осінь 26</button><button type="button" data-go="7" style="--c:#CFE3FF">Зима</button><button type="button" data-go="8" style="--c:#FFC9A0">Підсумок</button></div>
+<article class="pg r cov" aria-label="Обкладинка"><div class="j-cov"><div class="j-lab"><h3>Журнал олімпіад</h3><dl><div><dt>Учні</dt><dd>мої, 5–11 класи</dd></div><div><dt>Предмети</dt><dd>фізика, математика</dd></div><div><dt>Роки</dt><dd>2023–2027</dd></div><div><dt>Вчитель</dt><dd>Алла Сіянко</dd></div></dl><span class="j-tap">Натисніть, щоб відкрити</span></div></div></article>
+<article class="pg l" aria-label="Сторінка 1"><div class="j-p"><div class="j-h"><h3>Зміст</h3><p>Гортайте стрілками або натисніть потрібний рядок</p></div><div class="j-b top"><ol class="j-toc"><li><button type="button" data-go="2">Як я рахую показники<b>2</b></button></li><li><button type="button" data-go="3">2023–24: перші перемоги<b>3</b></button></li><li><button type="button" data-go="4">2024–25: онлайн-олімпіади<b>4</b></button></li><li><button type="button" data-go="5">2025–26: масова участь<b>5</b></button></li><li><button type="button" data-go="6">Осінь 2026: 38 дипломів<b>6</b></button></li><li><button type="button" data-go="7">Зима 2026/27: продовження<b>7</b></button></li><li><button type="button" data-go="8">Підсумок: 21% → 50% → 71%<b>8</b></button></li></ol></div><span class="j-f">1</span></div></article>
+<article class="pg r" aria-label="Сторінка 2"><div class="j-p"><div class="j-h"><h3>Як я рахую показники</h3><p>Три слова, щоб читати журнал</p></div><div class="j-b"><div class="j-terms"><div><i style="--c:#4C6EF5">1</i><b>Участь</b><span>один учень на одній олімпіаді. Якщо учень писав і фізику, і математику, це дві участі.</span></div><div><i style="--c:#FFC23D">I</i><b>Диплом</b><span>нагорода організатора; ступінь I, II чи III визначає сам організатор. Без диплома учасник отримує сертифікат.</span></div><div><i style="--c:#FF8A2B">%</i><b>80% і вище</b><span>скільки участей досягли цього порога. Саме його я порівнюю з року в рік.</span></div></div><p class="j-sm">Чому дипломів буває більше, ніж результатів 80%+: у кожного організатора свій поріг. Восени 2026 дев'ять дипломів отримано з результатами 52–78%.</p></div><span class="j-f">2</span></div></article>
+<article class="pg l" aria-label="Сторінка 3"><div class="j-p"><div class="j-h"><h3>2023–24: перші перемоги</h3><p>Всеукраїнська олімпіада, бали з 12 можливих</p></div><div class="j-b"><div class="j-kp"><div><b>10</b><span>учнів на I етапі</span></div><div class="o"><b>8</b><span>з результатом 80%+</span></div><div><b>6</b><span>призових місць</span></div></div><table class="j-t"><thead><tr><th>Олімпіада</th><th>Предмет</th><th class="n">Участей</th><th class="n">80%+</th><th>Найкраще</th></tr></thead><tbody><tr><td>I етап Всеукраїнської</td><td>математика</td><td class="n">10</td><td class="n">8</td><td>4 × I, 1 × II місце</td></tr><tr><td>II етап Всеукраїнської</td><td>математика</td><td class="n">—</td><td class="n">—</td><td>I місце (Х. М., 8 кл.)</td></tr></tbody></table><p class="j-sm">Крім олімпіад, учні брали участь у 5 виховних онлайн-конкурсах (15 участей).</p></div><span class="j-f">3</span></div></article>
+<article class="pg r" aria-label="Сторінка 4"><div class="j-p"><div class="j-h"><h3>2024–25: онлайн-олімпіади</h3><p>Перший рік масової участі в онлайн-олімпіадах</p></div><div class="j-b"><table class="j-t tight"><thead><tr><th>Олімпіада</th><th>Предмет</th><th class="n">Участей</th><th class="n">80%+</th><th>Найкраще</th></tr></thead><tbody><tr><td>II етап Всеукраїнської</td><td>фізика</td><td class="n">—</td><td class="n">—</td><td>2 × II місце (Д. С., С. Г.)</td></tr><tr><td>«На Урок»</td><td>математика</td><td class="n">8</td><td class="n">1*</td><td>диплом</td></tr><tr><td>«На Урок»</td><td>фізика</td><td class="n">9</td><td class="n">2*</td><td>2 дипломи</td></tr><tr><td>«На Урок»</td><td>астрономія</td><td class="n">1</td><td class="n">0</td><td>66/100</td></tr><tr><td>JustClass</td><td>математика</td><td class="n">1</td><td class="n">1</td><td>83/100</td></tr><tr><td>«ЕВРИКА+», обласний конкурс</td><td>математика</td><td class="n">—</td><td class="n">—</td><td>участь</td></tr></tbody></table><p class="j-sm">* Дипломи «На Урок», бал яких у відомостях не вказано. «ЕВРИКА+» до олімпіад не зараховано.</p></div><span class="j-f">4</span></div></article>
+<article class="pg l" aria-label="Сторінка 5"><div class="j-p"><div class="j-h"><h3>2025–26: масова участь</h3><p>62 участі за рік — утричі більше, ніж торік</p></div><div class="j-b"><div class="j-kp"><div><b>62</b><span>участі</span></div><div class="o"><b>31</b><span>з результатом 80%+</span></div><div><b>50%</b><span>частка 80%+</span></div></div><table class="j-t tight"><thead><tr><th>Олімпіада</th><th>Предмет</th><th class="n">Участей</th><th class="n">80%+</th><th>Найкраще</th></tr></thead><tbody><tr><td>JustClass, осінь 2025</td><td>фізика</td><td class="n">19</td><td class="n">11</td><td>95/100</td></tr><tr><td>JustClass, осінь 2025</td><td>алгебра</td><td class="n">13</td><td class="n">6</td><td>93/100</td></tr><tr><td>«На Урок», зима 2026</td><td>фізика</td><td class="n">22</td><td class="n">7</td><td>95/100</td></tr><tr><td>«На Урок», зима 2026</td><td>астрономія</td><td class="n">3</td><td class="n">2</td><td>90,7/100</td></tr><tr><td>JustClass, весна 2026</td><td>математика</td><td class="n">5</td><td class="n">5</td><td>4 × 100/100</td></tr></tbody></table></div><span class="j-f">5</span></div></article>
+<article class="pg r" aria-label="Сторінка 6"><div class="j-p"><div class="j-h"><h3>Осінь 2026: 38 дипломів</h3><p>JustClass, осіння шкільна олімпіада · 33 учні</p></div><div class="j-b"><div class="j-kp"><div><b>41</b><span>участь</span></div><div class="o"><b>71%</b><span>з результатом 80%+</span></div><div><b>14</b><span>разів по 100%</span></div></div><table class="j-t"><thead><tr><th>Олімпіада</th><th>Предмет</th><th class="n">Участей</th><th class="n">80%+</th><th>Найкраще</th></tr></thead><tbody><tr><td>JustClass, осіння</td><td>фізика</td><td class="n">28</td><td class="n">19</td><td>I — 16, II — 3, III — 6; 8 × 100%</td></tr><tr><td>JustClass, осіння</td><td>математика</td><td class="n">13</td><td class="n">10</td><td>I — 7, II — 4, III — 2; 6 × 100%</td></tr></tbody></table><p class="j-sm">Диплом мають 31 з 33 учнів; ще 3 участі завершилися сертифікатом.</p></div><span class="j-f">6</span></div></article>
+<article class="pg l" aria-label="Сторінка 7"><div class="j-p"><div class="j-h"><h3>Зима 2026/27: продовження</h3><p>Зимова шкільна олімпіада JustClass</p></div><div class="j-b"><div class="j-two"><div class="j-ba"><b>9 клас</b><div class="j-medal"><i>I</i><i>I</i><i>I</i><i class="m2">II</i><i class="m2">II</i><i class="m2">II</i><i class="m2">II</i><i class="m3">III</i></div><p class="j-sm">8 дипломів, троє учнів — 100 балів</p></div><div class="j-ba"><b>10 клас</b><div class="j-medal"><i>I</i><i>I</i><i>I</i></div><p class="j-sm">3 дипломи I ступеня, двоє — 100 балів</p></div></div><p class="j-hand">Надворі мороз, а в 9 класі 100°!</p><p class="j-sm">Обидва ролики про цю олімпіаду — на сторінці, у розділах 02 і 03.</p></div><span class="j-f">7</span></div></article>
+<article class="pg r" aria-label="Сторінка 8"><div class="j-p"><div class="j-h"><h3>Підсумок: 21% → 50% → 71%</h3><p>Частка участей з результатом 80% і вище</p></div><div class="j-b"><div class="j-ba"><b>Більше учасників — вищі бали</b><div class="j-ln"><span>2024–25</span><i><u style="width:21%;--c:#9DB0F5"></u></i><em>21%</em></div><div class="j-ln"><span>2025–26</span><i><u style="width:50%;--c:#6E8BFF"></u></i><em>50%</em></div><div class="j-ln"><span>осінь 2026</span><i><u style="width:71%;--c:#FF8A2B"></u></i><em>71%</em></div></div><div class="j-kp"><div><b>19</b><span>участей у 2024–25</span></div><div><b>62</b><span>участі у 2025–26</span></div><div class="o"><b>41</b><span>участь за одну осінь</span></div></div><p class="j-hand">Олімпіада — дзеркало, в якому дитина бачить, що вона вже може.</p></div><span class="j-f">8</span></div></article>
+<article class="pg l cov" aria-label="Кінець"><div class="j-cov"><div class="j-end"><p>Далі буде — нові олімпіади, нові дипломи!</p><button type="button" data-close>Закрити журнал</button></div></div></article>
+</div></div></div></dialog>
+<script id="jr-js">
+/* Класний журнал: гортання сторінок. Стрілки ← →, клік по сторінці, свайп, Esc — закрити. */
+(function(){
+ var D=document.getElementById('jr');if(!D||!D.showModal)return;
+ var $=function(s){return D.querySelector(s)},all=function(s){return [].slice.call(D.querySelectorAll(s))};
+ var box=$('.jr-in'),stage=$('.jr-stage'),book=$('.jr-book'),pages=all('.pg'),N=pages.length,LAST=N-1;
+ var prev=$('.jr-prev'),next=$('.jr-next'),num=$('.jr-num'),fs=$('.jr-fs'),tabs=all('.jr-tabs button');
+ var PW=640,PH=600,p=0,solo=false,pw=PW,timer=0,opener=null;
+ var calm=matchMedia('(prefers-reduced-motion:reduce)');
+ function leaf(x){return (x+1)>>1}                       /* скільки аркушів перегорнуто */
+ function shown(){if(solo)return [p];var c=leaf(p);return [2*c-1,2*c].filter(function(k){return k>=0&&k<N})}
+ function put(anim){
+  var c=leaf(p),sh=shown(),on=pages.map(function(e){return e.classList.contains('vis')});
+  clearTimeout(timer);
+  var moved=[];
+  pages.forEach(function(e,k){
+   var i=k>>1,t,z,o=1;
+   if(solo){t=k<p?-115:0;z=N-k;o=k<p?0:1}
+   else if(k%2){t=i<c?0:180;z=i+1}
+   else{t=i<c?-180:0;z=N-i}
+   if(e._t!==undefined&&e._t!==t)moved.push(e);
+   e._n=t;e.style.zIndex=z;e.style.opacity=o;
+  });
+  var fwd=moved.length&&moved[0]._n<moved[0]._t,leaves=moved.map(function(e){return solo?pages.indexOf(e):pages.indexOf(e)>>1});
+  var lo=Math.min.apply(null,leaves),hi=Math.max.apply(null,leaves),step=moved.length?Math.min(70,320/(hi-lo+1)):0;
+    pages.forEach(function(e,k){
+   var m=moved.indexOf(e),q=m<0?0:(fwd?leaves[m]-lo:hi-leaves[m])*step;
+   e.style.transitionDelay=q+'ms';e.style.transitionDuration=anim?'':'0s';
+   e._t=e._n;e.style.transform='perspective(2600px) rotateY('+e._n+'deg)';
+   var now=sh.indexOf(k)>=0;
+   e.classList.toggle('vis',now||(anim&&(on[k]||m>=0)));
+   e.inert=!now;
+  });
+  function tidy(){pages.forEach(function(e,k){e.classList.toggle('vis',sh.indexOf(k)>=0)})}
+  if(anim)timer=setTimeout(tidy,1250);else tidy();
+  var start=p===0,end=solo?p===LAST:c===N/2;
+  book.classList.toggle('at-start',start);book.classList.toggle('at-end',end);
+  book.style.setProperty('--shift',solo?'0px':start?-pw/2+'px':end?pw/2+'px':'0px');
+  var fa=document.activeElement;prev.disabled=start;next.disabled=end;
+  if(end&&fa===next)prev.focus({preventScroll:true});if(start&&fa===prev)next.focus({preventScroll:true});
+  num.textContent=start?'Обкладинка':end?'Кінець':solo?p+' з '+(N-2):'Стор. '+sh[0]+'–'+sh[1]+' з '+(N-2);
+  var act=-1,top=sh[sh.length-1];tabs.forEach(function(b,i){if(+b.dataset.go<=top&&!start)act=i});
+  tabs.forEach(function(b,i){b.classList.toggle('on',i===act)});
+ }
+ function go(x){x=Math.max(0,Math.min(LAST,x));if(solo?x===p:leaf(x)===leaf(p)){p=x;return}p=x;if(solo)pages[p].scrollTop=0;put(true)}
+ function turn(d){go(solo?p+d:d>0?2*leaf(p)+1:2*leaf(p)-2)}
+ function fit(){
+  var W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
+  var s=Math.min((W-116)/(2*PW+20),(H-30)/(PH+18),1.7);
+  solo=W<820||s<.56;pw=solo?Math.min(W-20,PW):PW;
+  book.classList.toggle('solo',solo);
+  book.style.setProperty('--pw',pw+'px');book.style.setProperty('--ph',(solo?H-22:PH)+'px');book.style.setProperty('--s',solo?1:s);
+  put(false);
+ }
+ [].forEach.call(document.querySelectorAll('[data-jr]'),function(b){b.addEventListener('click',function(e){e.preventDefault();opener=b;
+  D.showModal();document.documentElement.classList.add('jr-lock');p=+b.dataset.jr||0;fit();next.focus({preventScroll:true})})});
+ function close(){if(document.fullscreenElement)document.exitFullscreen();D.close()}
+ D.addEventListener('close',function(){document.documentElement.classList.remove('jr-lock');if(opener)opener.focus({preventScroll:true})});
+ $('.jr-x').onclick=close;$('.jr-toc').onclick=function(){go(1)};
+ prev.onclick=function(){turn(-1)};next.onclick=function(){turn(1)};
+ all('[data-go]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();go(+b.dataset.go)})});
+ all('[data-close]').forEach(function(b){b.onclick=close});
+ book.addEventListener('click',function(e){
+  if(e.target.closest('button,a')||String(getSelection()))return;
+  var g=e.target.closest('.pg');if(!g)return;var k=pages.indexOf(g);
+  if(solo){if(k===0)turn(1);return}
+  turn(k%2?-1:1);
+ });
+ document.addEventListener('keydown',function(e){
+  if(!D.open||e.altKey||e.ctrlKey||e.metaKey)return;
+  var k=e.key;if(k==='ArrowRight'||k==='PageDown')turn(1);else if(k==='ArrowLeft'||k==='PageUp')turn(-1);
+  else if(k==='Home')go(0);else if(k==='End')go(LAST);else return;e.preventDefault()});
+ var tx=0,ty=0;
+ stage.addEventListener('touchstart',function(e){tx=e.touches.length===1?e.touches[0].clientX:NaN;ty=e.touches[0].clientY},{passive:true});
+ stage.addEventListener('touchend',function(e){var a=e.changedTouches[0].clientX-tx,b=e.changedTouches[0].clientY-ty;if(Math.abs(a)>50&&Math.abs(a)>2*Math.abs(b))turn(a<0?1:-1)},{passive:true});
+ if(document.fullscreenEnabled&&box.requestFullscreen){fs.hidden=false;
+  fs.onclick=function(){document.fullscreenElement?document.exitFullscreen():box.requestFullscreen().catch(function(){fs.hidden=true})};
+  document.addEventListener('fullscreenchange',function(){var f=!!document.fullscreenElement;fs.querySelector('span').textContent=f?'Зменшити':'На весь екран';fs.setAttribute('aria-label',f?'Зменшити':'На весь екран')})}
+ if('ResizeObserver' in window)new ResizeObserver(function(){if(D.open)fit()}).observe(stage);else addEventListener('resize',function(){if(D.open)fit()});
+})();
+</script>
 </body>
 </html>
